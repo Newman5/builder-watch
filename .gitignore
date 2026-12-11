@@ -1,3 +1,8 @@
 node_modules/
 _site/
 .env
+
+discovered-projects.json
+following.json
+discovered-projects.yaml
+friends-projects.json
