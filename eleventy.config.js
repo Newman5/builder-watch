@@ -6,20 +6,6 @@ export default function (eleventyConfig) {
   );
 
   eleventyConfig.addPassthroughCopy("src/assets");
-  eleventyConfig.addFilter("projectCommits", (activity, repo) =>
-  activity.filter(commit => commit.repo === repo)
-);
-
-eleventyConfig.addFilter("activityStatus", commits => {
-  if (!commits.length) return "unknown";
-
-  const hours =
-    (Date.now() - new Date(commits[0].date)) / 3600000;
-
-  if (hours < 24) return "fresh";
-  if (hours < 168) return "recent";
-  return "older";
-});
 
 eleventyConfig.addFilter("relativeTime", date => {
   if (!date) return "No activity available";

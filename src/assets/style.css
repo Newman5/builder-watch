@@ -276,3 +276,31 @@ article[hidden] {
 body:has(.floating-nav) {
   padding-bottom: 100px;
 }
+
+.project[hidden] {
+  display: none;
+}
+
+.project-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.project .avatar {
+  width: 56px;
+  height: 56px;
+}
+
+.project-details h3 {
+  font-size: 0.95rem;
+  margin-top: 20px;
+}
+
+.project-details .follow-button {
+  margin-top: 16px;
+}
+
+.commit-list {
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
