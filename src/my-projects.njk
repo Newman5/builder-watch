@@ -1,0 +1,83 @@
+---
+permalink: /my-projects/index.html
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Projects | Builder Watch</title>
+    <link rel="stylesheet" href="../assets/style.css">
+  </head>
+  <body>
+    <header>
+      <h1>My Projects</h1>
+      <p>Follow the builders that interest you.</p>
+      <nav class="page-nav">
+        <a class="nav-button" href="../">
+          + Find projects to follow
+        </a>
+      </nav>
+      <p id="watch-feedback" role="status"></p>
+    </header>
+    <main>
+      <h2>Your personal watchlist</h2>
+      <p>Your selections are saved in this browser.</p>
+      <p id="empty-watchlist" hidden>
+        You're not following any projects yet.
+        <a href="../">Discover projects to follow.</a>
+      </p>
+      <input type="search" id="project-search" placeholder="Search projects, descriptions or builders...">
+      <p id="result-count"></p>
+      <section class="project-grid">
+  {% for project in hackathon %}
+    <details
+      class="project"
+      data-repo="{{ project.fullName | escape }}"
+      data-pushed="{{ project.pushedAt | escape }}"
+      hidden>
+
+      <summary>
+        <img class="avatar"
+          src="https://github.com/{{ project.owner.login | escape }}.png?size=160"
+          alt=""
+          loading="lazy">
+
+        <div class="project-info">
+          <strong>{{ project.name | escape }}</strong>
+          <small>{{ project.fullName | escape }}</small>
+          <span class="status"></span>
+        </div>
+      </summary>
+
+      <div class="project-details">
+        <p>{{ project.description | default("No description provided.", true) | escape }}</p>
+
+        <a href="{{ project.url | escape }}">
+          View repository ↗
+        </a>
+
+        <h3>Recent commits</h3>
+
+        <div class="commit-list">
+          Open project to load commits.
+        </div>
+
+        <button class="follow-button"
+          data-repo="{{ project.fullName | escape }}">
+          Unfollow
+        </button>
+      </div>
+
+    </details>
+  {% endfor %}
+</section>
+    </main>
+    <footer>
+      Community-curated. Powered by GitHub.
+    </footer>
+    <script src="../assets/watchlist.js"></script>
+    <script src="../assets/my-projects.js"></script>
+  </body>
+</html>
