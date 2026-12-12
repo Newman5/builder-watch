@@ -1,120 +1,16 @@
 ---
 permalink: /explorer/index.html
 ---
-
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Hackathon Explorer | Builder Watch</title>
-    <link rel="stylesheet" href="../assets/style.css">
-  </head>
-  <body>
-    <header>
-      <nav>
-        <a href="../">← Builder Watch</a>
-      </nav>
-      <h1>Hackathon Explorer</h1>
-      <p>Cardano DevX Hackathon 2026</p>
-      <p>December 10–15, 2026</p>
-      <a href="https://alwaystrue.io/hackathon">
-        Official hackathon website
-      </a>
-    </header>
-    <main>
-      <h2>{{ hackathon | length }} discovered repositories</h2>
-      <p>
-        Public repositories discovered through cardano-init. This is an unofficial discovery list, not a verified list of
-        hackathon participants.
-      </p>
-      <input type="search" id="project-search" placeholder="Search projects, descriptions or builders...">
-      <p id="result-count"></p>
-      <section class="feed">
-        {% for project in hackathon %}
-          <article class="discovered-project">
-            <a href="https://github.com/{{ project.owner.login | escape }}">
-              <img class="avatar" src="https://github.com/{{ project.owner.login | escape }}.png?size=160" alt="{{ project.owner.login | escape }}" loading="lazy">
-            </a>
-            <div class="commit-info">
-              <strong>
-                <a href="{{ project.url | escape }}">
-                  {{ project.name | escape }}
-                </a>
-              </strong>
-              <small>{{ project.fullName | escape }}</small>
-              <p>
-                {{ project.description | default("No description provided.", true) | escape }}
-              </p>
-              <small>
-                {{ project.language | default("Language unknown", true) | escape }}
-                {% if project.pushedAt %}
-                  · Last push {{ project.pushedAt | relativeTime }}
-                {% endif %}
-              </small>
-            </div>
-            <button 
-            class="follow-button" 
-            data-repo="{{ project.fullName | escape }}" 
-            aria-pressed="false">
-              + Follow
-            </button>
-          </article>
-        {% endfor %}
-      </section>
-    </main>
-    <footer>
-      Community-curated. Powered by GitHub.
-    </footer>
-    <script src="../assets/watchlist.js"></script>
-
-<script>
-  const followButtons = document.querySelectorAll(".follow-button");
-
-  function updateFollowButtons() {
-    followButtons.forEach(button => {
-      const following = Watchlist.has(button.dataset.repo);
-
-      button.textContent = following ? "✓ Following" : "+ Follow";
-      button.setAttribute("aria-pressed", String(following));
-    });
-  }
-
-  followButtons.forEach(button => {
-    button.addEventListener("click", () => {
-      Watchlist.toggle(button.dataset.repo);
-      updateFollowButtons();
-    });
-  });
-
-  updateFollowButtons();
-</script>
-    <script>
-      const search = document.querySelector("#project-search");
-      const projects = document.querySelectorAll(".discovered-project");
-      const count = document.querySelector("#result-count");
-      function filterProjects() {
-        const query = search
-          .value
-          .toLowerCase()
-          .trim();
-        let visible = 0;
-        projects.forEach(project => {
-          const matches = project
-            .textContent
-            .toLowerCase()
-            .includes(query);
-          project.hidden = ! matches;
-          if (matches) 
-            visible++;
-          
-        });
-        count.textContent = `Showing ${visible} of ${
-          projects.length
-        } repositories`;
-      }
-      search.addEventListener("input", filterProjects);
-      filterProjects();
-    </script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="refresh" content="0; url=../">
+  <title>Builder Watch</title>
+</head>
+<body>
+  <p>Explorer has moved to the
+    <a href="../">Builder Watch homepage</a>.
+  </p>
+</body>
 </html>

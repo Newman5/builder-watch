@@ -1,106 +1,128 @@
+---
+permalink: /index.html
+---
 
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Builder Watch</title>
-  <link rel="stylesheet" href="./assets/style.css">
-</head>
-<body>
-  <header>
-    <h1>Builder Watch</h1>
-    <p>See what people are building in the <a href="https://alwaystrue.io/hackathon">Always True hackathon 2026</a></p>
-    <nav>
-  <a href="./explorer/">
-    Explore the Cardano DevX Hackathon →
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hackathon Explorer | Builder Watch</title>
+    <link rel="stylesheet" href="./assets/style.css">
+  </head>
+  <body>
+    <header>
+  <h1>Builder Watch</h1>
+  <p>See what people are building.</p>
+
+  <nav class="page-nav floating-nav">
+    <a class="nav-button" href="./my-projects/">
+      View My Projects (<span id="watch-count">0</span>) →
+    </a>
+  </nav>
+
+  <h2>Cardano DevX Hackathon 2026</h2>
+  <p>December 10–15, 2026</p>
+
+  <a href="https://alwaystrue.io/hackathon">
+    Official hackathon website
   </a>
-</nav>
-  </header>
-
-  <main>
-    <h2>Following {{ projects | length }} projects</h2>
-
-    <section class="project-grid">
-      {% for project in projects %}
-        {% set commits = activity | projectCommits(project.repo) %}
-
-        <details class="project {{ commits | activityStatus }}">
-          <summary>
-            <img class="avatar"
-              src="https://github.com/{{ project.repo.split('/')[0] }}.png?size=80"
-              alt=""
-              loading="lazy">
-
-            <div class="project-info">
-              <strong>{{ project.name | escape }}</strong>
-              <small>{{ project.repo | escape }}</small>
-
-              <span class="status">
-                {% if commits.length %}
-                  {{ commits[0].date | relativeTime }}
-                {% else %}
-                  No activity available
+</header>
+    <main>
+      <h2>{{ hackathon | length }} discovered repositories</h2>
+      <p>
+        Public repositories discovered through cardano-init. This is an unofficial discovery list, not a verified list of
+        hackathon participants.
+      </p>
+      <input type="search" id="project-search" placeholder="Search projects, descriptions or builders...">
+      <p id="result-count"></p>
+      <section class="feed">
+        {% for project in hackathon %}
+          <article class="discovered-project">
+            <a href="https://github.com/{{ project.owner.login | escape }}">
+              <img class="avatar" src="https://github.com/{{ project.owner.login | escape }}.png?size=160" alt="{{ project.owner.login | escape }}" loading="lazy">
+            </a>
+            <div class="commit-info">
+              <strong>
+                <a href="{{ project.url | escape }}">
+                  {{ project.name | escape }}
+                </a>
+              </strong>
+              <small>{{ project.fullName | escape }}</small>
+              <p>
+                {{ project.description | default("No description provided.", true) | escape }}
+              </p>
+              <small>
+                {{ project.language | default("Language unknown", true) | escape }}
+                {% if project.pushedAt %}
+                  · Last push {{ project.pushedAt | relativeTime }}
                 {% endif %}
-              </span>
+              </small>
             </div>
-          </summary>
+            <button 
+            class="follow-button" 
+            data-repo="{{ project.fullName | escape }}" 
+            aria-pressed="false">
+              + Follow
+            </button>
+          </article>
+        {% endfor %}
+      </section>
+    </main>
+    <footer>
+      Community-curated. Powered by GitHub.
+    </footer>
+    <script src="./assets/watchlist.js"></script>
 
-          <div class="project-details">
-            <a href="https://github.com/{{ project.repo }}">
-              View repository
-            </a>
+<script>
+  const followButtons = document.querySelectorAll(".follow-button");
 
-            <ul>
-              {% for commit in commits %}
-                <li>
-                  <a href="{{ commit.url | escape }}">
-                    {{ commit.message | escape }}
-                  </a>
-                  <small>{{ commit.date | relativeTime }}</small>
-                </li>
-              {% endfor %}
-            </ul>
-          </div>
-        </details>
-      {% endfor %}
-    </section>
+  function updateFollowButtons() {
+  document.querySelector("#watch-count").textContent =
+  Watchlist.count();
+    followButtons.forEach(button => {
+      const following = Watchlist.has(button.dataset.repo);
 
-    <h2>Community activity</h2>
+      button.textContent = following ? "✓ Following" : "+ Follow";
+      button.setAttribute("aria-pressed", String(following));
+    });
+  }
 
-    <section class="feed">
-      {% for commit in activity %}
-        <article>
-          {% if commit.avatar %}
-            <a href="{{ commit.profile | escape }}">
-              <img class="avatar"
-                src="{{ commit.avatar | escape }}"
-                alt="{{ commit.author | escape }}"
-                loading="lazy">
-            </a>
-          {% endif %}
+  followButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      Watchlist.toggle(button.dataset.repo);
+      updateFollowButtons();
+    });
+  });
 
-          <div class="commit-info">
-            <strong>{{ commit.project | escape }}</strong>
-            <p>
-              <a href="{{ commit.url | escape }}">
-                {{ commit.message | escape }}
-              </a>
-            </p>
-            <small>
-              {{ commit.author | escape }} ·
-              {{ commit.date | relativeTime }}
-            </small>
-          </div>
-        </article>
-      {% else %}
-        <p>No commit activity available.</p>
-      {% endfor %}
-    </section>
-  </main>
-
-  <footer>
-    Community-curated. Powered by GitHub.
-  </footer>
-</body>
+  updateFollowButtons();
+</script>
+    <script>
+      const search = document.querySelector("#project-search");
+      const projects = document.querySelectorAll(".discovered-project");
+      const count = document.querySelector("#result-count");
+      function filterProjects() {
+        const query = search
+          .value
+          .toLowerCase()
+          .trim();
+        let visible = 0;
+        projects.forEach(project => {
+          const matches = project
+            .textContent
+            .toLowerCase()
+            .includes(query);
+          project.hidden = ! matches;
+          if (matches) 
+            visible++;
+          
+        });
+        count.textContent = `Showing ${visible} of ${
+          projects.length
+        } repositories`;
+      }
+      search.addEventListener("input", filterProjects);
+      filterProjects();
+    </script>
+  </body>
 </html>

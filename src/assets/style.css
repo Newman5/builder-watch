@@ -222,3 +222,57 @@ article[hidden] {
   color: #2da44e;
   border-color: #2da44e;
 }
+
+.page-nav {
+  margin: 20px 0;
+}
+
+.nav-button {
+  display: inline-block;
+  padding: 12px 20px;
+  background: var(--link);
+  color: var(--background);
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav-button:hover {
+  opacity: 0.85;
+  text-decoration: none;
+}
+
+#watch-feedback {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 14px 24px;
+  background: var(--text);
+  color: var(--surface);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px #0003;
+  font-size: 0.9rem;
+}
+
+#watch-feedback:empty {
+  display: none;
+}
+.floating-nav {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 900;
+  margin: 0;
+}
+
+.floating-nav .nav-button {
+  box-shadow: 0 4px 16px #0004;
+}
+
+body:has(.floating-nav) {
+  padding-bottom: 100px;
+}

@@ -1,0 +1,135 @@
+---
+permalink: /my-projects/index.html
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Projects | Builder Watch</title>
+    <link rel="stylesheet" href="../assets/style.css">
+  </head>
+  <body>
+    <header>
+      <h1>My Projects</h1>
+      <p>Follow the builders that interest you.</p>
+      <nav class="page-nav">
+        <a class="nav-button" href="../">
+          + Find projects to follow
+        </a>
+      </nav>
+      <p id="watch-feedback" role="status"></p>
+    </header>
+    <main>
+      <h2>Your personal watchlist</h2>
+      <p>Your selections are saved in this browser.</p>
+      <p id="empty-watchlist" hidden>
+        You're not following any projects yet.
+        <a href="../">Discover projects to follow.</a>
+      </p>
+      <input type="search" id="project-search" placeholder="Search projects, descriptions or builders...">
+      <p id="result-count"></p>
+      <section class="feed">
+        {% for project in hackathon %}
+          <article class="discovered-project">
+            <a href="https://github.com/{{ project.owner.login | escape }}">
+              <img class="avatar" src="https://github.com/{{ project.owner.login | escape }}.png?size=160" alt="{{ project.owner.login | escape }}" loading="lazy">
+            </a>
+            <div class="commit-info">
+              <strong>
+                <a href="{{ project.url | escape }}">
+                  {{ project.name | escape }}
+                </a>
+              </strong>
+              <small>{{ project.fullName | escape }}</small>
+              <p>
+                {{ project.description | default("No description provided.", true) | escape }}
+              </p>
+              <small>
+                {{ project.language | default("Language unknown", true) | escape }}
+                {% if project.pushedAt %}
+                  · Last push {{ project.pushedAt | relativeTime }}
+                {% endif %}
+              </small>
+            </div>
+            <button class="follow-button" data-repo="{{ project.fullName | escape }}" aria-pressed="false">
+              + Follow
+            </button>
+          </article>
+        {% endfor %}
+      </section>
+    </main>
+    <footer>
+      Community-curated. Powered by GitHub.
+    </footer>
+    <script src="../assets/watchlist.js"></script>
+    <script>
+      const followButtons = document.querySelectorAll(".follow-button");
+      function updateFollowButtons() {
+        followButtons.forEach(button => {
+          const following = Watchlist.has(button.dataset.repo);
+          button.textContent = following
+            ? "Unfollow"
+            : "+ Follow";
+          button.setAttribute("aria-pressed", String(following));
+        });
+      }
+      let feedbackTimer;
+
+function showFeedback(message) {
+  const feedback = document.querySelector("#watch-feedback");
+
+  feedback.textContent = message;
+
+  clearTimeout(feedbackTimer);
+
+  feedbackTimer = setTimeout(() => {
+    feedback.textContent = "";
+  }, 3000);
+}
+      followButtons.forEach(button => {
+        button.addEventListener("click", () => {
+          const repo = button.dataset.repo;
+          Watchlist.toggle(repo);
+          updateFollowButtons();
+          filterProjects();
+          showFeedback(`Unfollowed ${repo}`);
+        });
+      });
+      updateFollowButtons();
+    </script>
+    <script>
+      const search = document.querySelector("#project-search");
+      const projects = document.querySelectorAll(".discovered-project");
+      const count = document.querySelector("#result-count");
+      function filterProjects() {
+        const query = search
+          .value
+          .toLowerCase()
+          .trim();
+        let visible = 0;
+        projects.forEach(project => {
+          const repo = project
+            .querySelector(".follow-button")
+            .dataset
+            .repo;
+          const matches = Watchlist.has(repo) && project
+            .textContent
+            .toLowerCase()
+            .includes(query);
+          project.hidden = ! matches;
+          if (matches) 
+            visible++;
+          
+        });
+        count.textContent = `Showing ${visible} of ${
+          Watchlist.count()
+        } followed projects`;
+        document.querySelector("#empty-watchlist").hidden = Watchlist.count() !== 0;
+      }
+      search.addEventListener("input", filterProjects);
+      filterProjects();
+    </script>
+  </body>
+</html>
