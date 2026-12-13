@@ -304,3 +304,62 @@ body:has(.floating-nav) {
   font-size: 0.85rem;
   overflow-wrap: anywhere;
 }
+.search-panel {
+  padding: 24px;
+  margin: 24px 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.search-panel h2 {
+  margin-top: 0;
+  font-size: 1.5rem;
+}
+
+.search-panel #project-search {
+  box-sizing: border-box;
+  font-size: 1.1rem;
+  padding: 16px;
+  border: 2px solid var(--link);
+  border-radius: 8px;
+}
+
+.search-suggestions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.search-suggestions button {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--background);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.search-suggestions button:hover {
+  border-color: var(--link);
+  color: var(--link);
+}
+
+.countdown-panel {
+  margin-top: 20px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+#submission-countdown {
+  font-size: 1.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  margin: 6px 0;
+}

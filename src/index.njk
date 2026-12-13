@@ -12,8 +12,9 @@ permalink: /index.html
   </head>
   <body>
     <header>
-  <h1>Builder Watch</h1>
-  <p>See what people are building.</p>
+      <h1>Cardano DevX Hackathon Explorer</h1>
+      <p>Discover public repositories created during the Cardano DevX Hackathon. {{ hackathon | length }} public repositories discovered through a time bound search of github repos using cardano-init. This is an unofficial discovery list, not a verified list of
+        hackathon participants.</p>
 
   <nav class="page-nav floating-nav">
     <a class="nav-button" href="./my-projects/">
@@ -21,20 +22,41 @@ permalink: /index.html
     </a>
   </nav>
 
-  <h2>Cardano DevX Hackathon 2026</h2>
+  <h2></h2>
   <p>December 10–15, 2026</p>
 
   <a href="https://alwaystrue.io/hackathon">
     Official hackathon website
   </a>
+  <small>Submission form deadline is 2026-12-13 1800 UTC.  Time remaining: <div id="submission-countdown">—</div></small>
 </header>
     <main>
-      <h2>{{ hackathon | length }} discovered repositories</h2>
-      <p>
-        Public repositories discovered through cardano-init. This is an unofficial discovery list, not a verified list of
-        hackathon participants.
-      </p>
-      <input type="search" id="project-search" placeholder="Search projects, descriptions or builders...">
+
+      
+<section class="search-panel">
+
+  <p>Search for projects that interest you and
+    create <a href="./my-projects/">your own hackathon watchlist</a>.</p>
+
+  <input
+    type="search"
+    id="project-search"
+    aria-label="Search projects"
+    placeholder="Search projects, ideas or builders..."
+  >
+
+  <div class="search-suggestions">
+    <small>Try searching for:</small>
+
+    <button data-search="Savings">Savings</button>
+    <button data-search="DeFi">DeFi</button>
+    <button data-search="Payments">Payments</button>
+    <button data-search="Escrow">Escrow</button>
+    <button data-search="Vesting">Vesting</button>
+    <button data-search="Lending">Lending</button>
+  </div>
+</section>
+
       <p id="result-count"></p>
       <section class="feed">
         {% for project in hackathon %}
@@ -123,6 +145,14 @@ permalink: /index.html
       }
       search.addEventListener("input", filterProjects);
       filterProjects();
+      document.querySelectorAll("[data-search]")
+  .forEach(button => {
+    button.addEventListener("click", () => {
+      search.value = button.dataset.search;
+      filterProjects();
+    });
+  });
     </script>
+    <script src="./assets/countdown.js"></script>
   </body>
 </html>
