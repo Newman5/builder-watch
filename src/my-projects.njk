@@ -24,6 +24,29 @@ permalink: /my-projects/index.html
     <main>
       <h2>Your personal watchlist</h2>
       <p>Your selections are saved in this browser.</p>
+      <div class="page-nav">
+        <button class="follow-button" id="export-watchlist">
+          ↓ Export watchlist
+        </button>
+
+        <button class="follow-button" id="import-watchlist">
+          ↑ Import watchlist
+        </button>
+
+        <input
+          type="file"
+          id="watchlist-file"
+          accept=".json,application/json"
+          hidden
+        >
+      </div>
+
+      <small>
+        Save, share or transfer your followed projects.
+        Imported projects are added to your existing watchlist.
+      </small>
+
+      <p id="transfer-feedback" role="status"></p>
       <p id="empty-watchlist" hidden>
         You're not following any projects yet.
         <a href="../">Discover projects to follow.</a>
@@ -79,5 +102,6 @@ permalink: /my-projects/index.html
     </footer>
     <script src="../assets/watchlist.js"></script>
     <script src="../assets/my-projects.js"></script>
+    <script src="../assets/watchlist-transfer.js"></script>
   </body>
 </html>
