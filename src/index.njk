@@ -55,12 +55,41 @@ permalink: /index.html
     <button data-search="Vesting">Vesting</button>
     <button data-search="Lending">Lending</button>
   </div>
+  <div class="explorer-filters">
+  <label>
+    Last known push
+    <select id="activity-filter">
+      <option value="all">Any time</option>
+      <option value="1">Last hour</option>
+      <option value="24">Last 24 hours</option>
+      <option value="168">Last 7 days</option>
+    </select>
+  </label>
+
+  <label>
+    Sort by
+    <select id="sort-order">
+      <option value="pushed">Latest activity</option>
+      <option value="created">Newest repositories</option>
+      <option value="name">Alphabetical</option>
+    </select>
+  </label>
+</div>
+
+  <small class="data-note">
+    Activity reflects the last repository data refresh.
+  </small>
 </section>
 
       <p id="result-count"></p>
       <section class="feed">
         {% for project in hackathon %}
-          <article class="discovered-project">
+          <article
+            class="discovered-project"
+            data-name="{{ project.fullName | escape }}"
+            data-pushed="{{ project.pushedAt | escape }}"
+            data-created="{{ project.createdAt | escape }}"
+>
             <a href="https://github.com/{{ project.owner.login | escape }}">
               <img class="avatar" src="https://github.com/{{ project.owner.login | escape }}.png?size=160" alt="{{ project.owner.login | escape }}" loading="lazy">
             </a>
@@ -119,40 +148,71 @@ permalink: /index.html
 
   updateFollowButtons();
 </script>
-    <script>
-      const search = document.querySelector("#project-search");
-      const projects = document.querySelectorAll(".discovered-project");
-      const count = document.querySelector("#result-count");
-      function filterProjects() {
-        const query = search
-          .value
-          .toLowerCase()
-          .trim();
-        let visible = 0;
-        projects.forEach(project => {
-          const matches = project
-            .textContent
-            .toLowerCase()
-            .includes(query);
-          project.hidden = ! matches;
-          if (matches) 
-            visible++;
-          
-        });
-        count.textContent = `Showing ${visible} of ${
-          projects.length
-        } repositories`;
+<script>
+  const search = document.querySelector("#project-search");
+  const projects = [...document.querySelectorAll(".discovered-project")];
+  const count = document.querySelector("#result-count");
+  const activity = document.querySelector("#activity-filter");
+  const sort = document.querySelector("#sort-order");
+  const feed = document.querySelector(".feed");
+
+  function timestamp(value) {
+    return Date.parse(value) || 0;
+  }
+
+  function filterProjects() {
+    const query = search.value.toLowerCase().trim();
+    const now = Date.now();
+    let visible = 0;
+
+    projects.sort((a, b) => {
+      if (sort.value === "name") {
+        return a.dataset.name.localeCompare(b.dataset.name);
       }
-      search.addEventListener("input", filterProjects);
-      filterProjects();
-      document.querySelectorAll("[data-search]")
-  .forEach(button => {
-    button.addEventListener("click", () => {
-      search.value = button.dataset.search;
-      filterProjects();
+
+      const field = sort.value;
+      return timestamp(b.dataset[field]) -
+             timestamp(a.dataset[field]);
     });
-  });
-    </script>
+
+    projects.forEach(project => {
+      const matchesSearch = project.textContent
+        .toLowerCase()
+        .includes(query);
+
+      const pushed = timestamp(project.dataset.pushed);
+      const ageHours = (now - pushed) / 3600000;
+
+      const matchesActivity =
+        activity.value === "all" ||
+        (pushed > 0 && ageHours <= Number(activity.value));
+
+      const matches = matchesSearch && matchesActivity;
+
+      project.hidden = !matches;
+      feed.appendChild(project);
+
+      if (matches) visible++;
+    });
+
+    count.textContent =
+      `Showing ${visible} of ${projects.length} repositories`;
+  }
+
+  search.addEventListener("input", filterProjects);
+  activity.addEventListener("change", filterProjects);
+  sort.addEventListener("change", filterProjects);
+
+  document.querySelectorAll("[data-search]")
+    .forEach(button => {
+      button.addEventListener("click", () => {
+        search.value = button.dataset.search;
+        filterProjects();
+      });
+    });
+
+  filterProjects();
+</script>
     <script src="./assets/countdown.js"></script>
   </body>
 </html>

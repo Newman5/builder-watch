@@ -363,3 +363,34 @@ body:has(.floating-nav) {
   font-variant-numeric: tabular-nums;
   margin: 6px 0;
 }
+
+.explorer-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.explorer-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 140px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.explorer-filters select {
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--background);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.data-note {
+  margin-top: 12px;
+}
