@@ -19,6 +19,16 @@ eleventyConfig.addFilter("relativeTime", date => {
   return `${Math.floor(hours / 24)}d ago`;
 });
 
+eleventyConfig.addFilter("formatDate", date => {
+  if (!date) return "Unknown";
+
+  return new Intl.DateTimeFormat("en-GB", {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "UTC"
+  }).format(new Date(date)) + " UTC";
+});
+
   return {
     dir: {
       input: "src",

@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
   schedule:
-    - cron: '17 11 * * *'
+    - cron: '17 * * * *'
 
 permissions:
   contents: read
@@ -32,9 +32,13 @@ jobs:
           cache: npm
 
       - run: npm install
-      - run: npm run build
+
+      - name: Refresh repository metadata
+        run: npm run refresh
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - run: npm run build
 
       - uses: actions/configure-pages@v5
 
