@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "Cardano DevX Hackathon 2026 Shortlist",
+  "projects": [
+    "Manuel-dev01/adelanto",
+    "Aureliolo/agentspend",
+    "itssaharsh/keel",
+    "kunal-drall/bollard-cardano",
+    "tuantqse90/caoption",
+    "franclarke/cadence",
+    "UEddy/Coral",
+    "VladimirRadev/drip",
+    "iamrobertmoore/grant-budget-accounts",
+    "JahanzaibMohsin9/grant-milestones",
+    "jenzylove/heartbeat",
+    "ruizemanuel/imprest",
+    "francoperezio/LintelMoney",
+    "samuel025/mensa",
+    "jfiora/meridian",
+    "RaYYeR220/moiety",
+    "Beo-Halfhand/halfhand-defi",
+    "Flippingeasy/devx-hackathon-2026",
+    "fexx301/cardano-devx-2026",
+    "DecoudJuan/ulysses",
+    "aimanmalib/vestry",
+    "Mercurial/VigilProtocol",
+    "markolazic01/coredano"
+  ]
+}

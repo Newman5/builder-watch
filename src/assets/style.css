@@ -394,3 +394,15 @@ body:has(.floating-nav) {
 .data-note {
   margin-top: 12px;
 }
+
+.shortlist {
+  padding: 1rem;
+  margin: 1.5rem 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.shortlist h2 {
+  margin-top: 0;
+}

@@ -1,11 +1,11 @@
-const deadline = Date.parse("2026-12-13T18:00:00Z");
+const deadline = Date.parse("2026-12-20T18:00:00Z");
 const display = document.querySelector("#submission-countdown");
 
 function updateCountdown() {
   const remaining = deadline - Date.now();
 
   if (remaining <= 0) {
-    display.textContent = "Submission deadline passed";
+    display.textContent = "Winners announcement expected";
     return;
   }
 
