@@ -77,7 +77,15 @@ permalink: /index.html
 </div>
 
   <small class="data-note">
-    Activity reflects the last repository data refresh.
+    {% if refresh.updatedAt %}
+      Repository data refreshed: {{ refresh.updatedAt | formatDate }}
+      {{ refresh.repositoryCount }} repositories available.
+      {% if refresh.unavailableCount %}
+        {{ refresh.unavailableCount }} unavailable.
+      {% endif %}
+    {% else %}
+      Repository data refresh time unavailable.
+    {% endif %}
   </small>
 </section>
 

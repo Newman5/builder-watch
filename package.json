@@ -6,7 +6,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "eleventy --serve",
-    "build": "eleventy"
+    "build": "eleventy",
+    "refresh": "node scripts/refresh-repositories.js"
   },
   "repository": {
     "type": "git",
