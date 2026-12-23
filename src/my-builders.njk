@@ -1,0 +1,40 @@
+---
+permalink: /my-builders/index.html
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Builders | Builder Watch</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header>
+  <h1>My Builders</h1>
+  <p>See what people are building.</p>
+
+  <nav class="page-nav">
+    <a class="nav-button" href="../">Hackathon Explorer</a>
+    <a class="nav-button" href="../my-projects/">My Projects</a>
+  </nav>
+</header>
+
+<main>
+  <section>
+    <label for="builder-import">Import your GitHub following list</label>
+    <input type="file" id="builder-import" accept=".json,application/json">
+
+    <p id="builder-count"></p>
+    <p id="builder-feedback" role="status"></p>
+
+    <input type="search" id="builder-search" placeholder="Find a builder...">
+  </section>
+
+  <section id="builder-list" class="project-grid"></section>
+</main>
+
+<script src="../assets/my-builders.js"></script>
+</body>
+</html>
