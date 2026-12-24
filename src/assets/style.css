@@ -406,3 +406,61 @@ body:has(.floating-nav) {
 .shortlist h2 {
   margin-top: 0;
 }
+
+/* My Builders directory */
+
+.builder-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(min(140px, 100%), 1fr));
+  gap: 10px;
+  align-items: start;
+}
+
+.builder-grid .project {
+  min-width: 0;
+  padding: 10px;
+  margin: 0;
+}
+
+.builder-grid .project summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.builder-grid .avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.builder-grid summary strong {
+  font-size: 0.85rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.builder-grid summary small {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.builder-grid .project[open] {
+  grid-column: 1 / -1;
+}
+
+.builder-grid .project[open] summary {
+  flex-direction: row;
+  text-align: left;
+  flex-wrap: wrap;
+}
+
+.builder-grid .project ul {
+  padding-left: 20px;
+  overflow-wrap: anywhere;
+}
