@@ -26,15 +26,15 @@ function element(tag, text, className) {
 }
 
 function activityStatus(events) {
-  if (!events?.length) return "No observed activity";
+  if (!events?.length) return "⚪ Unknown";
 
   const hours =
     (Date.now() - Date.parse(events[0].created_at)) / 3600000;
 
-  if (hours < 1) return "🟢 Last hour";
-  if (hours < 24) return "🟡 Last 24 hours";
+  if (hours < 1) return "🟢 < 1h";
+  if (hours < 24) return "🟡 < 24h";
 
-  return "⚪ " + Math.floor(hours / 24) + " days ago";
+  return "⚪ " + Math.floor(hours / 24) + "d ago";
 }
 
 async function getActivity(login) {
@@ -78,7 +78,16 @@ function renderBuilders() {
 
   const visible = builders
     .filter(builder => builder.login.toLowerCase().includes(query))
-    .sort((a, b) => a.login.localeCompare(b.login));
+    .sort((a, b) => {
+  const aTime =
+    activity[a.login]?.events[0]?.created_at || "";
+
+  const bTime =
+    activity[b.login]?.events[0]?.created_at || "";
+
+  return bTime.localeCompare(aTime)
+    || a.login.localeCompare(b.login);
+});
 
   count.textContent =
     `${visible.length} of ${builders.length} builders`;
@@ -207,3 +216,140 @@ document.querySelector("#builder-import")
 search.addEventListener("input", renderBuilders);
 
 renderBuilders();
+
+// Github username search and import
+const USERNAME_KEY = "builder-watch:github-username";
+
+const usernameInput = document.querySelector("#github-username");
+const importButton = document.querySelector("#github-import");
+
+usernameInput.value = localStorage.getItem(USERNAME_KEY) || "";
+
+importButton.addEventListener("click", async () => {
+  const username = usernameInput.value.trim();
+
+  if (!username) {
+    feedback.textContent = "Enter a GitHub username.";
+    return;
+  }
+
+  importButton.disabled = true;
+  feedback.textContent = "Importing builders from GitHub...";
+
+  try {
+    const people = await GitHubAPI.following(username);
+
+    const merged = new Map(
+      builders.map(builder => [
+        builder.login.toLowerCase(),
+        builder
+      ])
+    );
+
+    for (const person of people) {
+      merged.set(person.login.toLowerCase(), person);
+    }
+
+    builders = [...merged.values()];
+
+    localStorage.setItem(
+      BUILDERS_KEY,
+      JSON.stringify(builders)
+    );
+
+    localStorage.setItem(USERNAME_KEY, username);
+
+    feedback.textContent =
+      `Imported ${people.length} followed builders.`;
+
+    renderBuilders();
+
+  } catch (error) {
+    feedback.textContent = error.message;
+  } finally {
+    importButton.disabled = false;
+  }
+});
+
+// Refresh activity button
+const refreshButton = document.querySelector("#refresh-activity");
+const activityFeedback = document.querySelector("#activity-feedback");
+
+refreshButton.addEventListener("click", async () => {
+  const username = localStorage.getItem(USERNAME_KEY);
+
+  if (!username) {
+    activityFeedback.textContent =
+      "Import your GitHub following list first.";
+    return;
+  }
+
+  refreshButton.disabled = true;
+  activityFeedback.textContent = "Checking recent activity...";
+
+  try {
+    const events = await GitHubAPI.receivedEvents(username);
+
+    const lookup = new Map(
+      builders.map(builder => [
+        builder.login.toLowerCase(),
+        builder.login
+      ])
+    );
+
+    const observed = new Set();
+
+    for (const event of events) {
+      const login = lookup.get(event.actor.login.toLowerCase());
+
+      if (!login) continue;
+
+      observed.add(login);
+
+      const cached = activity[login] || {
+        checkedAt: 0,
+        events: []
+      };
+
+      const observation = {
+        type: event.type,
+        created_at: event.created_at,
+        repo: event.repo.name
+      };
+
+      const combined = [...cached.events, observation];
+
+      const unique = new Map(
+        combined.map(e => [
+          `${e.created_at}:${e.type}:${e.repo}`,
+          e
+        ])
+      );
+
+      activity[login] = {
+        checkedAt: cached.checkedAt,
+        events: [...unique.values()]
+          .sort((a, b) =>
+            b.created_at.localeCompare(a.created_at)
+          )
+          .slice(0, 5)
+      };
+    }
+
+    localStorage.setItem(
+      ACTIVITY_KEY,
+      JSON.stringify(activity)
+    );
+
+    activityFeedback.textContent =
+      `Observed activity from ${observed.size} of ` +
+      `${builders.length} builders.`;
+
+    renderBuilders();
+
+  } catch (error) {
+    activityFeedback.textContent = error.message;
+  } finally {
+    refreshButton.disabled = false;
+  }
+});

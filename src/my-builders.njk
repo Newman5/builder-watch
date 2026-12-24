@@ -22,19 +22,50 @@ permalink: /my-builders/index.html
 </header>
 
 <main>
+  <section class="github-import">
+  <label for="github-username">GitHub username</label>
+
+  <input
+    type="text"
+    id="github-username"
+    placeholder="Enter your GitHub username"
+    autocomplete="off"
+  >
+
+  <button id="github-import" type="button">
+    Import from GitHub
+  </button>
+
+  <p>
+    Import the people you follow on GitHub.
+    No login required. Your list stays in your browser.
+  </p>
+</section>
   <section>
     <label for="builder-import">Import your GitHub following list</label>
     <input type="file" id="builder-import" accept=".json,application/json">
 
     <p id="builder-count"></p>
     <p id="builder-feedback" role="status"></p>
+  <button id="refresh-activity" type="button">
+  Refresh activity
+</button>
 
+<p id="activity-feedback" role="status"></p>
     <input type="search" id="builder-search" placeholder="Find a builder...">
   </section>
+  <section>
+    <p class="activity-legend">
+  🟢 Last hour · 🟡 Last 24 hours ·
+  ⚪ Older or unknown activity
+</p>
+</section>
 
-  <section id="builder-list" class="project-grid"></section>
+  <section id="builder-list" class="builder-grid"></section>
 </main>
 
+<script src="../assets/github-api.js"></script>
+<script src="../assets/my-builders.js"></script>
 <script src="../assets/my-builders.js"></script>
 </body>
 </html>
